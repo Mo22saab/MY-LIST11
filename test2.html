@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>OUSSAMA TV - Series</title>
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* ========== المتغيرات الرئيسية ========== */
+        :root {
+            --bg-dark: #000000;
+            --accent: #032f30;
+            --accent-secondary: #a07075;
+            --accent-tertiary: #0c969c;
+            --accent-glow: rgba(3, 47, 48, 0.3);
+            --text-main: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.6);
+            --glass-bg: rgba(0, 0, 0, 0.95);
+            --glass-border: rgba(3, 47, 48, 0.15);
+            --dropdown-bg: #0a0a0a;
+            --card-bg: rgba(10, 10, 10, 0.7);
+            --section-bg: #000000;
+            --primary-red: #032f30;
+            --imdb-yellow: #f5c518;
+            --border-glass: rgba(3, 47, 48, 0.2);
+            --rank-color: #032f30;
+            --btn-primary: #032f30;
+            --btn-secondary: #a07075;
+            --btn-accent: #0c969c;
+            --dropdown-border: rgba(12, 150, 156, 0.2);
+            --primary: #0c969c;
+            --primary-soft: #0a7a7f;
+            --nav-bg: #000000;
+            --border: rgba(12, 150, 156, 0.15);
+            --border-light: rgba(12, 150, 156, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --active-glow: rgba(12, 150, 156, 0.15);
+            --burger-drop: #000000;
+            --slider-height: 18vh;
+            --img-width: 300px; 
+            --gap: 13px;
+            --speed: 150s;
+            --bg-color: #000;
+            
+            /* Navigation grid variables */
+            --bg: #050505;
+            --border-nav: rgba(255, 255, 255, 0.08);
+            --transition-grid: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            
+            /* Player accent */
+            --plyr-primary: #0c969c;
+            --plyr-glow: rgba(12, 150, 156, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        *::-webkit-scrollbar {
+            display: none;
+        }
+
+        html, body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ========== شريط التنقل العلوي - FIXED بشكل صحيح ========== */
+        .header {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            z-index: 999999 !important;
+            background: #000000 !important;
+            border-bottom: 1px solid rgba(12, 150, 156, 0.15);
+            padding: 15px 0;
+            transform: translateZ(0);
+            -webkit-transform: translateZ(0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            will-change: transform;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .header {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+                -webkit-transform: translateZ(0) !important;
+                transform: translateZ(0) !important;
+                -webkit-backface-visibility: hidden !important;
+                backface-visibility: hidden !important;
+            }
+        }
+
+        .header.scrolled,
+        .header:not(.scrolled) {
+            background: #000000 !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border-bottom: 1px solid rgba(12, 150, 156, 0.15);
+            padding: 15px 0;
+            transition: none !important;
+        }
+
+        body {
+            padding-top: 75px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 65px;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #032f30 0%, #0c969c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span { 
+            background: linear-gradient(135deg, #0c969c 0%, #032f30 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link.active {
+            color: white;
+            border-bottom-color: var(--accent-tertiary);
+        }
+        .nav-link.active i {
+            color: var(--accent-tertiary);
+        }
+
+        .nav-link:hover { color: var(--text-main); }
+        .nav-link i { font-size: 14px; color: var(--accent-tertiary); }
+
+        .search-container.desktop {
+            background: rgba(12, 150, 156, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            width: 200px;
+            transition: var(--transition);
+        }
+
+        .search-container.desktop:focus-within {
+            width: 300px;
+            border-color: var(--accent-tertiary);
+            background: rgba(12, 150, 156, 0.15);
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 14px;
+            width: 100%;
+            margin-left: 10px;
+        }
+
+        .search-container input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-container i { color: var(--text-dim); font-size: 14px; }
+
+        .mobile-search-icon {
+            display: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            background: rgba(12, 150, 156, 0.1);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(12, 150, 156, 0.3);
+            transition: var(--transition);
+        }
+        .mobile-search-icon:hover { 
+            background: rgba(12, 150, 156, 0.2);
+            border-color: var(--accent-tertiary);
+        }
+
+        .mobile-bottom-search {
+            display: none;
+            width: 92%;
+            margin: 0 auto;
+            background: #000000;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 20px;
+            align-items: center;
+            position: fixed;
+            top: 75px;
+            left: 0;
+            right: 0;
+            z-index: 999998;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.9);
+            border-color: rgba(12, 150, 156, 0.3);
+        }
+        .mobile-bottom-search.show { display: flex; }
+        .mobile-bottom-search input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 16px;
+            width: 100%;
+            margin-left: 12px;
+        }
+        .mobile-bottom-search i { color: var(--accent-tertiary); font-size: 18px; }
+
+        .profile-wrapper { position: relative; }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 14px;
+            transition: var(--transition);
+        }
+
+        .profile-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid rgba(12, 150, 156, 0.3);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 260px;
+            background: #000000;
+            border: 1px solid rgba(12, 150, 156, 0.2);
+            border-radius: 24px;
+            padding: 18px 10px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+            display: none;
+            animation: slideIn 0.25s ease;
+            z-index: 1000000;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-menu.active { display: block; }
+
+        .user-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 4px 8px 18px 8px;
+            border-bottom: 1px solid rgba(12, 150, 156, 0.2);
+            margin-bottom: 8px;
+        }
+
+        .user-header img {
+            width: 48px;
+            border-radius: 16px;
+            border: 1px solid rgba(12, 150, 156, 0.3);
+        }
+
+        .user-header h4 { 
+            font-size: 16px; 
+            font-weight: 700; 
+            color: white;
+            margin-bottom: 4px;
+        }
+        .user-header p { 
+            font-size: 12px; 
+            color: var(--text-dim); 
+        }
+
+        .drop-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #b0b0b0;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 18px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+            margin: 2px 0;
+        }
+
+        .drop-item:hover {
+            background: rgba(12, 150, 156, 0.1);
+            color: white;
+        }
+
+        .drop-item i { 
+            color: var(--accent-tertiary); 
+            width: 22px; 
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .drop-item.logout {
+            border-top: 1px solid rgba(12, 150, 156, 0.2);
+            margin-top: 14px;
+            padding-top: 16px;
+            color: #a07075;
+        }
+        .drop-item.logout i { color: #a07075; }
+
+        .burger {
+            display: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-main);
+            background: rgba(12, 150, 156, 0.1);
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid rgba(12, 150, 156, 0.3);
+        }
+        .burger:hover {
+            background: rgba(12, 150, 156, 0.2);
+            border-color: var(--accent-tertiary);
+        }
+
+        /* ========== BURGER DROPDOWN ========== */
+        .burger-dropdown-panel {
+            position: fixed;
+            top: 75px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: #000000;
+            border-bottom: 1px solid rgba(12, 150, 156, 0.2);
+            padding: 0;
+            display: none;
+            z-index: 999997;
+            box-shadow: 0 25px 30px -10px black;
+            flex-direction: column;
+            gap: 0;
+            transition: all 0.25s ease;
+        }
+
+        .burger-dropdown-panel.show {
+            display: flex;
+        }
+
+        .burger-dropdown-panel .nav-link {
+            font-size: 16px;
+            padding: 18px 24px;
+            width: 100%;
+            justify-content: flex-start;
+            border: none;
+            border-radius: 0;
+            color: #dddddd;
+            background: transparent;
+            border-bottom: 1px solid rgba(12, 150, 156, 0.1);
+            margin: 0;
+        }
+
+        .burger-dropdown-panel .nav-link:last-child {
+            border-bottom: none;
+        }
+
+        .burger-dropdown-panel .nav-link i {
+            font-size: 18px;
+            width: 30px;
+            color: var(--accent-tertiary);
+        }
+
+        .burger-dropdown-panel .nav-link.active {
+            background: rgba(12, 150, 156, 0.1);
+            color: white;
+        }
+
+        .burger-dropdown-panel .nav-link:hover {
+            background: rgba(12, 150, 156, 0.05);
+        }
+
+        /* دعم للأجهزة التي تحتوي على notch */
+        @supports (padding-top: env(safe-area-inset-top)) {
+            .header {
+                padding-top: calc(15px + env(safe-area-inset-top));
+                padding-bottom: 15px;
+            }
+            
+            body {
+                padding-top: calc(75px + env(safe-area-inset-top));
+            }
+            
+            @media (max-width: 768px) {
+                body {
+                    padding-top: calc(70px + env(safe-area-inset-top));
+                }
+            }
+            
+            @media (max-width: 480px) {
+                body {
+                    padding-top: calc(65px + env(safe-area-inset-top));
+                }
+            }
+            
+            .burger-dropdown-panel {
+                top: calc(75px + env(safe-area-inset-top));
+            }
+            
+            .mobile-bottom-search {
+                top: calc(75px + env(safe-area-inset-top));
+            }
+        }
+
+        /* ========== أنماط قسم المسلسلات ========== */
+        .series-section {
+            padding-top: 20px;
+            padding-bottom: 40px;
+            margin-top: 0;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .series-card {
+            position: relative;
+        }
+
+        .series-card:hover {
+            box-shadow: 0 0 30px rgba(3, 47, 48, 0.2);
+            border-color: rgba(12, 150, 156, 0.5);
+        }
+
+        .series-card img {
+            transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+        .series-card:hover img {
+            transform: scale(1.1) rotate(1deg);
+        }
+
+        /* Overlay داكن عند الهوفر */
+        .series-card .absolute.inset-0 {
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.4) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .series-card:hover .absolute.inset-0 {
+            opacity: 1;
+        }
+
+        body.popup-open {
+            overflow: hidden;
+        }
+
+        body.popup-open::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1600;
+            pointer-events: none;
+            transition: all 0.5s ease;
+        }
+
+        .no-results-message {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-dim);
+        }
+
+        .no-results-message.active {
+            display: block;
+        }
+
+        .no-results-icon {
+            font-size: 3rem;
+            color: #0c969c;
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+
+        .no-results-text {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .no-results-subtext {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ========== البوب أب الحديث مع عناصر تحكم الفيديو المحسنة للجوال ========== */
+        .modern-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            z-index: 3000;
+            padding: 0;
+            opacity: 0;
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modern-popup-overlay.active { 
+            display: flex; 
+            opacity: 1; 
+        }
+
+        .modern-popup-card {
+            background: rgba(0, 0, 0, 0.98) !important;
+            width: 100%;
+            max-width: 1300px;
+            border-radius: 28px 28px 28px 28px;
+            border: 1px solid rgba(3, 47, 48, 0.3) !important;
+            border-top: none;
+            position: relative;
+            overflow: hidden;
+            transform: translateY(-20px);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: calc(100vh - 75px);
+            overflow-y: auto;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(12, 150, 156, 0.1) !important;
+            margin-top: 75px;
+        }
+
+        @media (max-width: 1024px) {
+            .modern-popup-card {
+                max-height: calc(100vh - 70px);
+                margin-top: 70px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .modern-popup-card {
+                margin-top: 70px;
+                max-height: calc(100vh - 70px);
+                border-radius: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modern-popup-card {
+                margin-top: 65px;
+                max-height: calc(100vh - 65px);
+                border-radius: 0;
+            }
+        }
+
+        @supports (padding-top: env(safe-area-inset-top)) {
+            .modern-popup-card {
+                margin-top: calc(75px + env(safe-area-inset-top));
+                max-height: calc(100vh - 75px - env(safe-area-inset-top));
+            }
+            
+            @media (max-width: 768px) {
+                .modern-popup-card {
+                    margin-top: calc(70px + env(safe-area-inset-top));
+                    max-height: calc(100vh - 70px - env(safe-area-inset-top));
+                }
+            }
+            
+            @media (max-width: 480px) {
+                .modern-popup-card {
+                    margin-top: calc(65px + env(safe-area-inset-top));
+                    max-height: calc(100vh - 65px - env(safe-area-inset-top));
+                }
+            }
+        }
+
+        .modern-popup-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(
+                45deg,
+                #032f30,
+                #0c969c,
+                #a07075,
+                #032f30
+            );
+            z-index: -1;
+            border-radius: 30px;
+            opacity: 0.3;
+            filter: blur(15px);
+            animation: borderGlow 6s linear infinite;
+            background-size: 400% 400%;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .modern-popup-card::before {
+                border-radius: 0;
+            }
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .modern-popup-overlay.active .modern-popup-card { 
+            transform: translateY(0); 
+        }
+
+        .modern-popup-card::-webkit-scrollbar {
+            width: 0px;
+            display: none;
+        }
+
+        /* ========== زر الإغلاق (X) المحسن - داخل البوب أب ========== */
+        .modern-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            background: #000000;
+            border: 1.5px solid #0c969c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10000;
+            transition: all 0.3s ease;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .modern-close-btn:hover {
+            background: #0c969c;
+            transform: rotate(90deg);
+            border-color: #ffffff;
+        }
+
+        @media (max-width: 480px) {
+            .modern-close-btn {
+                top: 10px;
+                right: 15px;
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+                background: rgba(0, 0, 0, 0.9);
+                border-width: 1.5px;
+            }
+        }
+
+        /* ========== تخطيط المحتوى الرئيسي ========== */
+        .modern-layout { 
+            display: flex; 
+            flex-wrap: wrap;
+            min-height: 0;
+        }
+
+        /* ========== حاوية الفيديو المحسنة للجوال ========== */
+        .modern-video-box { 
+            flex: 1.7; 
+            position: relative; 
+            background: #000000; 
+            min-height: 350px;
+            max-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .modern-video-box {
+                min-height: 300px;
+                max-height: 40vh;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modern-video-box {
+                min-height: 250px;
+                max-height: 35vh;
+            }
+        }
+
+        .modern-video-box iframe,
+        .modern-video-box video { 
+            width: 100%; 
+            height: 100%; 
+            min-height: 350px;
+            max-height: 70vh;
+            border: none;
+            outline: none;
+            object-fit: contain;
+            background: #000;
+        }
+
+        @media (max-width: 768px) {
+            .modern-video-box iframe,
+            .modern-video-box video {
+                min-height: 300px;
+                max-height: 40vh;
+                object-fit: cover;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modern-video-box iframe,
+            .modern-video-box video {
+                min-height: 250px;
+                max-height: 35vh;
+                object-fit: cover;
+            }
+        }
+
+        video {
+            max-width: 100%;
+            background: #000;
+            display: block;
+        }
+
+        /* ========== عناصر تحكم الفيديو المحسنة للجوال ========== */
+        .player-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            background: linear-gradient(135deg, #000000, #030303);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: rgba(12, 150, 156, 0.5);
+            position: relative;
+        }
+
+        .video-placeholder i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: rgba(12, 150, 156, 0.3);
+        }
+
+        /* تحسينات عناصر التحكم للجوال */
+        .controls-wrapper {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.95));
+            padding: 15px 20px;
+            color: white;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .player-container:hover .controls-wrapper,
+        .player-container.touch-active .controls-wrapper {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .controls-wrapper {
+                padding: 12px 15px;
+                opacity: 1; /* دائمًا ظاهر على الجوال */
+                background: linear-gradient(transparent, rgba(0,0,0,0.98));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .controls-wrapper {
+                padding: 10px 12px;
+            }
+        }
+
+        .main-progress {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.15);
+            cursor: pointer;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            transition: height 0.2s;
+        }
+        
+        .main-progress:hover { height: 6px; }
+        
+        @media (max-width: 768px) {
+            .main-progress {
+                height: 6px; /* أكبر قليلاً للجوال */
+                margin-bottom: 10px;
+            }
+            .main-progress:hover { height: 8px; }
+        }
+        
+        .progress-bar-fill {
+            height: 100%; 
+            background: var(--plyr-primary);
+            width: 0%; 
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--plyr-glow);
+            position: relative;
+        }
+
+        .controls-row {
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .control-group { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+
+        @media (max-width: 480px) {
+            .control-group { 
+                gap: 10px; 
+            }
+        }
+
+        .center-group {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .center-group {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .center-group {
+                gap: 15px;
+            }
+        }
+
+        .play-pause-btn {
+            background: none;
+            border: none;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            padding: 0;
+        }
+        
+        .play-pause-btn:hover { transform: scale(1.2); }
+        
+        .play-pause-btn i { 
+            font-size: 42px; 
+            color: #fff; 
+        }
+
+        @media (max-width: 768px) {
+            .play-pause-btn i { 
+                font-size: 38px; 
+            }
+        }
+
+        @media (max-width: 480px) {
+            .play-pause-btn i { 
+                font-size: 32px; 
+            }
+        }
+
+        .controls-wrapper i { 
+            font-size: 24px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+            color: #efefef; 
+        }
+        
+        .controls-wrapper i:hover { color: var(--plyr-primary); }
+
+        @media (max-width: 768px) {
+            .controls-wrapper i { 
+                font-size: 22px; 
+            }
+        }
+
+        @media (max-width: 480px) {
+            .controls-wrapper i { 
+                font-size: 20px; 
+            }
+        }
+
+        .volume-box { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+        
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 70px;
+            background: transparent;
+        }
+        
+        input[type=range]:focus { outline: none; }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 4px; cursor: pointer;
+            background: rgba(255,255,255,0.2); border-radius: 10px;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            height: 12px; width: 12px; border-radius: 50%;
+            background: var(--plyr-primary); cursor: pointer;
+            -webkit-appearance: none; margin-top: -4px;
+            box-shadow: 0 0 8px var(--plyr-glow);
+        }
+
+        @media (max-width: 768px) {
+            input[type=range] {
+                width: 50px;
+            }
+        }
+
+        .time-display { 
+            font-size: 13px; 
+            color: #ccc; 
+            font-weight: 400; 
+        }
+
+        @media (max-width: 768px) {
+            .time-display { 
+                font-size: 12px; 
+            }
+        }
+
+        @media (max-width: 480px) {
+            .time-display { 
+                font-size: 11px; 
+            }
+        }
+
+        /* إخفاء عناصر معينة على الشاشات الصغيرة */
+        @media (max-width: 480px) {
+            .volume-box { 
+                display: none; 
+            }
+            
+            .time-display {
+                min-width: 70px;
+            }
+        }
+
+        .modern-info-box { 
+            flex: 1.3; 
+            padding: 40px 35px;
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+            gap: 15px;
+            z-index: 2;
+            background-color: #032f30;
+        }
+
+        @media (max-width: 768px) {
+            .modern-info-box { 
+                padding: 25px 20px; 
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modern-info-box { 
+                padding: 20px 15px; 
+            }
+        }
+
+        .tag-row { 
+            display: flex; 
+            gap: 8px; 
+            margin-bottom: 5px; 
+            flex-wrap: wrap;
+        }
+
+        .modern-tag { 
+            background: rgba(3, 47, 48, 0.1); 
+            padding: 5px 12px; 
+            border-radius: 100px; 
+            font-size: 11px; 
+            font-weight: 700; 
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid #032f30;
+            color: #ffffff;
+        }
+
+        .modern-series-title { 
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem; 
+            font-weight: 900; 
+            line-height: 1.1; 
+            margin-bottom: 10px;
+            color: #ffffff;
+            position: relative;
+            text-shadow: 
+                0 0 20px rgba(12, 150, 156, 0.3),
+                0 0 40px rgba(12, 150, 156, 0.2),
+                0 0 60px rgba(12, 150, 156, 0.1);
+            animation: titleGlow 4s ease-in-out infinite alternate;
+        }
+
+        @media (max-width: 768px) {
+            .modern-series-title { 
+                font-size: 2rem; 
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modern-series-title { 
+                font-size: 1.5rem; 
+            }
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 
+                    0 0 10px rgba(12, 150, 156, 0.3),
+                    0 0 20px rgba(12, 150, 156, 0.2),
+                    0 0 30px rgba(12, 150, 156, 0.1);
+            }
+            100% {
+                text-shadow: 
+                    0 0 20px rgba(12, 150, 156, 0.5),
+                    0 0 40px rgba(12, 150, 156, 0.3),
+                    0 0 60px rgba(12, 150, 156, 0.2);
+            }
+        }
+
+        /* تم إزالة الخط تحت العنوان */
+
+        .modern-rating-row { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            margin-bottom: 10px; 
+            flex-wrap: wrap;
+        }
+
+        .modern-imdb-box { 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+            background: var(--imdb-yellow); 
+            color: black; 
+            padding: 4px 10px; 
+            border-radius: 6px; 
+            font-weight: 900; 
+            font-size: 14px;
+        }
+
+        .modern-quality { 
+            color: #a5ffc9; 
+            font-weight: 700; 
+            font-size: 14px; 
+            border: 1px solid #a5ffc9; 
+            padding: 2px 8px; 
+            border-radius: 4px; 
+        }
+
+        .modern-synopsis { 
+            font-size: 15px; 
+            color: rgba(255, 255, 255, 0.8); 
+            line-height: 1.7; 
+            margin-bottom: 15px;
+        }
+
+        .modern-btn-play {
+            margin-top: 10px;
+            background: linear-gradient(135deg, #032f30, #0c969c);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 20px rgba(3, 47, 48, 0.3),
+                0 0 0 1px rgba(12, 150, 156, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .modern-btn-play::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: left 0.7s ease;
+        }
+
+        .modern-btn-play:hover::before {
+            left: 100%;
+        }
+
+        .modern-btn-play:hover { 
+            opacity: 0.9;
+        }
+
+        /* ========== قسم الكروت الخاصة (اللحظات الخاصة) ========== */
+        .special-moments-section {
+            padding: 30px 35px;
+            border-top: 1px solid rgba(12, 150, 156, 0.2) !important;
+            background: rgba(0, 0, 0, 0.8) !important;
+            position: relative;
+        }
+
+        .special-moments-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(
+                circle at 50% 0%,
+                rgba(12, 150, 156, 0.1) 0%,
+                transparent 70%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .special-moments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .special-moments-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            color: #0c969c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .special-moments-count {
+            background: #032f30;
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .moments-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .moments-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        .moment-card {
+            position: relative;
+            aspect-ratio: 16/9;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.7) !important;
+            border: 1px solid rgba(12, 150, 156, 0.2) !important;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .moment-card.active {
+            border-color: rgba(12, 150, 156, 0.5) !important;
+            transform: translateY(-5px);
+            box-shadow: 
+                0 10px 20px rgba(3, 47, 48, 0.3),
+                0 0 0 1px rgba(12, 150, 156, 0.3) !important;
+        }
+
+        .moment-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(12, 150, 156, 0.5) !important;
+            box-shadow: 
+                0 10px 20px rgba(3, 47, 48, 0.3),
+                0 0 0 1px rgba(12, 150, 156, 0.3) !important;
+        }
+
+        .moment-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+
+        .moment-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .moment-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 1;
+            transition: all 0.3s ease;
+        }
+
+        .moment-card:hover .moment-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0.4) 100%);
+        }
+
+        .hover-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 60px;
+            height: 60px;
+            background: rgba(3, 47, 48, 0.8);
+            border: 2px solid #0c969c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+            color: #ffffff;
+            font-size: 1.5rem;
+        }
+
+        .hover-play-btn::after {
+            content: '';
+            display: inline-block;
+            margin-left: 3px;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 15px solid #0c969c;
+        }
+
+        .moment-card:hover .hover-play-btn {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .moment-card.active .hover-play-btn {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            background: rgba(12, 150, 156, 0.9);
+            border-color: #ffffff;
+        }
+
+        .moment-details {
+            position: relative;
+            z-index: 5;
+        }
+
+        .moment-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .moment-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .moment-duration {
+            background: rgba(3, 47, 48, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #0c969c;
+            font-weight: 600;
+        }
+
+        .moment-description {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.4;
+            margin-top: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* ========== قسم فارغ للّحظات ========== */
+        .empty-moments-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(3, 47, 48, 0.05);
+            border-radius: 16px;
+            border: 2px dashed rgba(12, 150, 156, 0.3);
+            margin: 20px 0;
+        }
+
+        .empty-icon {
+            color: #0c969c;
+            margin-bottom: 20px;
+            opacity: 0.5;
+            font-size: 3rem;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            color: #0c969c;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .empty-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== استجابة للأجهزة المختلفة ========== */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none;
+            }
+            .burger {
+                display: flex;
+            }
+            .search-container.desktop { display: none; }
+            .mobile-search-icon {
+                display: inline-flex;
+            }
+            
+            .series-section {
+                padding-top: 20px;
+                padding-bottom: 30px;
+            }
+            
+            .modern-layout { 
+                flex-direction: column; 
+            }
+            
+            .empty-moments-section {
+                padding: 40px 15px;
+            }
+            
+            .empty-icon {
+                font-size: 2.5rem;
+            }
+            
+            .empty-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header,
+            .header.scrolled {
+                padding: 12px 0;
+            }
+            
+            .special-moments-section {
+                padding: 20px;
+            }
+            
+            .empty-moments-section {
+                padding: 30px 15px;
+            }
+            
+            .empty-icon {
+                font-size: 2rem;
+            }
+            
+            .empty-title {
+                font-size: 1.2rem;
+            }
+            
+            .empty-description {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header,
+            .header.scrolled {
+                padding: 10px 0;
+            }
+            .logo { font-size: 20px; }
+            .profile-img { width: 38px; height: 38px; }
+            
+            .series-section {
+                padding-top: 15px;
+            }
+            
+            .special-moments-section {
+                padding: 15px;
+            }
+            
+            .moment-title {
+                font-size: 14px;
+            }
+            
+            .moment-description {
+                font-size: 10px;
+            }
+            
+            .hover-play-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .burger-dropdown-panel {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            #series-grid {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1536px) {
+            #series-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            #series-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== شريط التنقل العلوي ========== -->
+    <header class="header" id="navbar">
+        <div class="container">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="burger" id="burgerBtn">
+                    <i class="fas fa-bars-staggered"></i>
+                </div>
+                <a href="#" class="logo">OUSSAMA<span>TV</span></a>
+            </div>
+
+            <ul class="nav-menu" id="navLinks">
+                <li><a href="#" class="nav-link active" data-key="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" class="nav-link" data-key="movies"><i class="fas fa-film"></i> Movies</a></li>
+                <li><a href="#" class="nav-link" data-key="series"><i class="fas fa-tv"></i> Series</a></li>
+                <li><a href="#" class="nav-link" data-key="music"><i class="fas fa-music"></i> Music</a></li>
+                <li><a href="#" class="nav-link" data-key="openings"><i class="fas fa-play"></i> Openings</a></li>
+            </ul>
+
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="search-container desktop">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search movies..." id="desktopSearchInput">
+                </div>
+
+                <div class="mobile-search-icon" id="mobileSearchIcon">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="profile-wrapper">
+                    <div class="profile-btn" id="profileToggle">
+                        <img src="profail.jpg" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Oussama&background=0c969c&color=fff&size=42'">
+                        <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--text-dim);"></i>
+                    </div>
+
+                    <div class="dropdown-menu" id="dropMenu">
+                        <div class="user-header">
+                            <img src="https://ui-avatars.com/api/?name=Oussama+TV&background=0c969c&color=fff&size=48">
+                            <div>
+                                <h4>Oussama TV</h4>
+                                <p>Premium Member</p>
+                            </div>
+                        </div>
+                        <a href="#" class="drop-item"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="#" class="drop-item"><i class="fas fa-star"></i> My Watchlist</a>
+                        <a href="#" class="drop-item"><i class="fas fa-heart"></i> Favorites</a>
+                        <a href="#" class="drop-item"><i class="fas fa-clock"></i> Watch History</a>
+                        <a href="#" class="drop-item"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" class="drop-item"><i class="fas fa-question-circle"></i> Help & Support</a>
+                        <a href="#" class="drop-item logout"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-bottom-search" id="mobileBottomSearch">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search movies, series..." id="mobileSearchInput">
+        </div>
+    </header>
+
+    <div class="burger-dropdown-panel" id="burgerPanel">
+        <a href="#" class="nav-link active" data-key="home"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="nav-link" data-key="movies"><i class="fas fa-film"></i> Movies</a>
+        <a href="#" class="nav-link" data-key="series"><i class="fas fa-tv"></i> Series</a>
+        <a href="#" class="nav-link" data-key="music"><i class="fas fa-music"></i> Music</a>
+        <a href="#" class="nav-link" data-key="openings"><i class="fas fa-play"></i> Openings</a>
+    </div>
+
+    <!-- ===== قسم المسلسلات ===== -->
+    <section class="series-section py-12 md:py-16 px-3 sm:px-4 md:px-6 max-w-[1600px] mx-auto">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-10 gap-4">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-2">Series <span class="text-[#0c969c]">Favorites</span></h1>
+                <p class="text-gray-400 text-sm md:text-base">Top TV series and shows I'm watching</p>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+                <button class="filter-btn px-3 py-1.5 md:px-4 md:py-2 glass-card rounded-full text-xs md:text-sm hover:bg-[#0c969c] transition" data-category="all">All</button>
+                <button class="filter-btn px-3 py-1.5 md:px-4 md:py-2 glass-card rounded-full text-xs md:text-sm hover:bg-[#0c969c] transition" data-category="drama">Drama</button>
+                <button class="filter-btn px-3 py-1.5 md:px-4 md:py-2 glass-card rounded-full text-xs md:text-sm hover:bg-[#0c969c] transition" data-category="comedy">Comedy</button>
+                <button class="filter-btn px-3 py-1.5 md:px-4 md:py-2 glass-card rounded-full text-xs md:text-sm hover:bg-[#0c969c] transition" data-category="action">Action</button>
+            </div>
+        </div>
+
+        <!-- رسالة لا توجد نتائج -->
+        <div class="no-results-message" id="noResultsMessage">
+            <div class="no-results-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="no-results-text">No series found</div>
+            <div class="no-results-subtext">Try searching for something else</div>
+        </div>
+
+        <!-- نتائج البحث -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-4 md:gap-6" id="series-grid">
+            <!-- Series will be loaded dynamically from JavaScript -->
+        </div>
+    </section>
+
+    <!-- ===== البوب أب الحديث مع عناصر تحكم الفيديو المحسنة ===== -->
+    <div class="modern-popup-overlay" id="modernPopup">
+        <div class="modern-popup-card" id="modernPopupContent">
+            <!-- المحتوى سيتم تحميله ديناميكياً -->
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ========== NAVBAR CODE ==========
+            const navbar = document.getElementById('navbar');
+            const burgerBtn = document.getElementById('burgerBtn');
+            const burgerIcon = burgerBtn ? burgerBtn.querySelector('i') : null;
+            const burgerPanel = document.getElementById('burgerPanel');
+            const profileToggle = document.getElementById('profileToggle');
+            const dropMenu = document.getElementById('dropMenu');
+            const searchIcon = document.getElementById('mobileSearchIcon');
+            const bottomSearch = document.getElementById('mobileBottomSearch');
+            const desktopSearchInput = document.getElementById('desktopSearchInput');
+            const mobileSearchInput = document.getElementById('mobileSearchInput');
+
+            if (navbar) {
+                navbar.style.position = 'fixed';
+                navbar.classList.add('scrolled');
+            }
+
+            if (profileToggle && dropMenu) {
+                profileToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropMenu.classList.toggle('active');
+                });
+            }
+
+            if (burgerBtn && burgerPanel && burgerIcon) {
+                burgerBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    burgerPanel.classList.toggle('show');
+                    burgerIcon.classList.toggle('fa-bars-staggered');
+                    burgerIcon.classList.toggle('fa-xmark');
+
+                    if (dropMenu && dropMenu.classList.contains('active')) dropMenu.classList.remove('active');
+                    if (bottomSearch && bottomSearch.classList.contains('show')) bottomSearch.classList.remove('show');
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (profileToggle && dropMenu && !profileToggle.contains(e.target) && !dropMenu.contains(e.target)) {
+                    dropMenu.classList.remove('active');
+                }
+                
+                if (burgerPanel && burgerBtn && burgerPanel.classList.contains('show') && 
+                    !burgerPanel.contains(e.target) && !burgerBtn.contains(e.target)) {
+                    burgerPanel.classList.remove('show');
+                    if (burgerIcon) {
+                        burgerIcon.classList.remove('fa-xmark');
+                        burgerIcon.classList.add('fa-bars-staggered');
+                    }
+                }
+
+                if (bottomSearch && bottomSearch.classList.contains('show')) {
+                    if (!searchIcon.contains(e.target) && !bottomSearch.contains(e.target)) {
+                        bottomSearch.classList.remove('show');
+                    }
+                }
+            });
+            
+            if (dropMenu) {
+                dropMenu.addEventListener('click', (e) => e.stopPropagation());
+            }
+
+            if (searchIcon && bottomSearch) {
+                searchIcon.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    bottomSearch.classList.toggle('show');
+                    
+                    if (burgerPanel && burgerPanel.classList.contains('show')) {
+                        burgerPanel.classList.remove('show');
+                        if (burgerIcon) {
+                            burgerIcon.classList.remove('fa-xmark');
+                            burgerIcon.classList.add('fa-bars-staggered');
+                        }
+                    }
+                });
+            }
+
+            const allLinks = document.querySelectorAll('.nav-link');
+            allLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    allLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+
+                    if (burgerPanel && burgerPanel.classList.contains('show')) {
+                        burgerPanel.classList.remove('show');
+                        if (burgerIcon) {
+                            burgerIcon.classList.remove('fa-xmark');
+                            burgerIcon.classList.add('fa-bars-staggered');
+                        }
+                    }
+                    if (bottomSearch && bottomSearch.classList.contains('show')) {
+                        bottomSearch.classList.remove('show');
+                    }
+                    if (dropMenu && dropMenu.classList.contains('active')) {
+                        dropMenu.classList.remove('active');
+                    }
+                });
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 1024) {
+                    if (burgerPanel) burgerPanel.classList.remove('show');
+                    if (burgerIcon) {
+                        burgerIcon.classList.remove('fa-xmark');
+                        burgerIcon.classList.add('fa-bars-staggered');
+                    }
+                    if (bottomSearch) bottomSearch.classList.remove('show');
+                }
+            });
+
+            // ============ قاعدة بيانات المسلسلات ============
+            const seriesData = [
+                {
+                    id: 1,
+                    title: "Dark Shadows",
+                    year: "2024",
+                    genre: "Drama",
+                    rating: 8.8,
+                    imdb: "IMDb 8.8",
+                    duration: "5 Seasons",
+                    description: "Qisat 3a2ila mn l-3am 1800 li t3ich f-bayt kabir wa3er w t7awal tafham l-asrar l-khafiya dyal l-maadi.",
+                    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                    watchLink: "https://example.com/watch/dark-shadows",
+                    image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&q=80&w=800",
+                    director: "Mike Flanagan",
+                    language: "English",
+                    releaseDate: "October 2024",
+                    country: "USA",
+                    tags: ["Drama", "Mystery", "Horror"],
+                    quality: "4K HDR",
+                    specialMoments: [
+                        {
+                            id: "moment_s1_001",
+                            title: "Haunted House Reveal",
+                            description: "The chilling moment when the haunted house's true nature is revealed.",
+                            duration: "3:15",
+                            image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&q=80&w=800",
+                            videoUrl: "https://www.w3schools.com/html/movie.mp4",
+                            type: "Thriller Scene"
+                        },
+                        {
+                            id: "moment_s1_002",
+                            title: "Family Secret",
+                            description: "The shocking revelation of the family's dark secret.",
+                            duration: "4:20",
+                            image: "https://images.unsplash.com/photo-1529236183275-4dcf9211378?auto=format&fit=crop&q=80&w=800",
+                            videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                            type: "Dramatic Scene"
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Cyber Revolution",
+                    year: "2023",
+                    genre: "Action",
+                    rating: 8.2,
+                    imdb: "IMDb 8.2",
+                    duration: "3 Seasons",
+                    description: "Jmou3a dyal hackers y7awloun yghayrou l-3alam b-tech jdida wa7dhom.",
+                    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+                    watchLink: "https://example.com/watch/cyber-revolution",
+                    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800",
+                    director: "Jonathan Nolan",
+                    language: "English",
+                    releaseDate: "March 2023",
+                    country: "USA",
+                    tags: ["Action", "Sci-Fi", "Thriller"],
+                    quality: "4K HDR",
+                    specialMoments: [
+                        {
+                            id: "moment_s2_001",
+                            title: "Hack the System",
+                            description: "The intense hacking sequence that changes everything.",
+                            duration: "2:45",
+                            image: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=800",
+                            videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                            type: "Action Scene"
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Royal Drama",
+                    year: "2022",
+                    genre: "Drama",
+                    rating: 8.7,
+                    imdb: "IMDb 8.7",
+                    duration: "6 Seasons",
+                    description: "Sira 3n l-7ayat l-khafiya dyal l-malakya f-l-qarn l-20.",
+                    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                    watchLink: "https://example.com/watch/royal-drama",
+                    image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&q=80&w=800",
+                    director: "Peter Morgan",
+                    language: "English",
+                    releaseDate: "November 2022",
+                    country: "UK",
+                    tags: ["Drama", "Historical", "Biography"],
+                    quality: "4K HDR",
+                    specialMoments: []
+                },
+                {
+                    id: 4,
+                    title: "Comedy Nights",
+                    year: "2024",
+                    genre: "Comedy",
+                    rating: 7.9,
+                    imdb: "IMDb 7.9",
+                    duration: "2 Seasons",
+                    description: "Life of four friends navigating relationships and careers in the city.",
+                    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+                    watchLink: "https://example.com/watch/comedy-nights",
+                    image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&q=80&w=800",
+                    director: "Mindy Kaling",
+                    language: "English",
+                    releaseDate: "January 2024",
+                    country: "USA",
+                    tags: ["Comedy", "Romance"],
+                    quality: "HD",
+                    specialMoments: [
+                        {
+                            id: "moment_s4_001",
+                            title: "Funniest Moment",
+                            description: "The most hilarious scene from the entire series.",
+                            duration: "3:10",
+                            image: "https://images.unsplash.com/photo-1533134486753-c833f0ed4866?auto=format&fit=crop&q=80&w=800",
+                            videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                            type: "Comedy Scene"
+                        }
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "Space Odyssey",
+                    year: "2023",
+                    genre: "Action",
+                    rating: 8.5,
+                    imdb: "IMDb 8.5",
+                    duration: "4 Seasons",
+                    description: "Team of astronauts explores distant planets and encounters alien civilizations.",
+                    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                    watchLink: "https://example.com/watch/space-odyssey",
+                    image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?auto=format&fit=crop&q=80&w=800",
+                    director: "Ronald D. Moore",
+                    language: "English",
+                    releaseDate: "July 2023",
+                    country: "USA",
+                    tags: ["Action", "Sci-Fi", "Adventure"],
+                    quality: "4K HDR",
+                    specialMoments: [
+                        {
+                            id: "moment_s5_001",
+                            title: "Alien Encounter",
+                            description: "First contact with an alien species.",
+                            duration: "4:30",
+                            image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&q=80&w=800",
+                            videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                            type: "Sci-Fi Scene"
+                        }
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "Detective Files",
+                    year: "2024",
+                    genre: "Drama",
+                    rating: 8.4,
+                    imdb: "IMDb 8.4",
+                    duration: "1 Season",
+                    description: "Brilliant detective solves complex murder cases using unconventional methods.",
+                    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+                    watchLink: "https://example.com/watch/detective-files",
+                    image: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?auto=format&fit=crop&q=80&w=800",
+                    director: "Steven Moffat",
+                    language: "English",
+                    releaseDate: "February 2024",
+                    country: "UK",
+                    tags: ["Drama", "Mystery", "Crime"],
+                    quality: "4K HDR",
+                    specialMoments: []
+                },
+                {
+                    id: 7,
+                    title: "Fantasy Kingdom",
+                    year: "2023",
+                    genre: "Action",
+                    rating: 8.6,
+                    imdb: "IMDb 8.6",
+                    duration: "3 Seasons",
+                    description: "Epic fantasy series about kingdoms, dragons, and magical battles.",
+                    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                    watchLink: "https://example.com/watch/fantasy-kingdom",
+                    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=800",
+                    director: "David Benioff",
+                    language: "English",
+                    releaseDate: "April 2023",
+                    country: "USA",
+                    tags: ["Action", "Fantasy", "Adventure"],
+                    quality: "4K HDR",
+                    specialMoments: [
+                        {
+                            id: "moment_s7_001",
+                            title: "Dragon Battle",
+                            description: "Epic dragon battle sequence.",
+                            duration: "5:20",
+                            image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&q=80&w=800",
+                            videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                            type: "Action Scene"
+                        }
+                    ]
+                },
+                {
+                    id: 8,
+                    title: "Medical Heroes",
+                    year: "2024",
+                    genre: "Drama",
+                    rating: 8.3,
+                    imdb: "IMDb 8.3",
+                    duration: "2 Seasons",
+                    description: "Doctors and nurses working in a busy hospital facing medical and personal challenges.",
+                    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                    watchLink: "https://example.com/watch/medical-heroes",
+                    image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&q=80&w=800",
+                    director: "Shonda Rhimes",
+                    language: "English",
+                    releaseDate: "September 2024",
+                    country: "USA",
+                    tags: ["Drama", "Medical"],
+                    quality: "HD",
+                    specialMoments: []
+                }
+            ];
+
+            // ============ وظائف البحث ============
+            function performSearch(searchTerm) {
+                const seriesCards = document.querySelectorAll('.series-card');
+                const noResultsMessage = document.getElementById('noResultsMessage');
+                let hasResults = false;
+                
+                seriesCards.forEach(card => {
+                    const titleElement = card.querySelector('h3');
+                    if (!titleElement) return;
+                    
+                    const title = titleElement.textContent.toLowerCase();
+                    const category = card.getAttribute('data-category') || '';
+                    
+                    if (searchTerm === '' || title.includes(searchTerm.toLowerCase()) || category.includes(searchTerm.toLowerCase())) {
+                        card.style.display = 'block';
+                        hasResults = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                if (searchTerm !== '' && !hasResults && noResultsMessage) {
+                    noResultsMessage.classList.add('active');
+                } else if (noResultsMessage) {
+                    noResultsMessage.classList.remove('active');
+                }
+            }
+
+            // ============ وظائف قسم المسلسلات ============
+            function initializeSeriesGrid() {
+                const seriesGrid = document.getElementById('series-grid');
+                if (!seriesGrid) return;
+                
+                seriesGrid.innerHTML = '';
+                
+                seriesData.forEach(series => {
+                    const seriesCard = document.createElement('div');
+                    seriesCard.className = 'series-card group relative glass-card rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer';
+                    seriesCard.setAttribute('data-id', series.id);
+                    seriesCard.setAttribute('data-category', series.genre.toLowerCase());
+                    
+                    seriesCard.innerHTML = `
+                        <div class="relative h-[250px] sm:h-[280px] md:h-[320px] lg:h-[350px] overflow-hidden">
+                            <img src="${series.image}" alt="${series.title}" class="w-full h-full object-cover">
+                            <div class="absolute top-2 right-2 md:top-3 md:right-3 bg-yellow-500 text-black font-bold px-1.5 py-0.5 md:px-2 md:py-1 rounded text-xs">
+                                ${series.imdb}
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-transparent to-transparent opacity-90"></div>
+                        </div>
+                        
+                        <div class="absolute bottom-0 p-3 md:p-4 lg:p-6 w-full">
+                            <p class="text-[#0c969c] text-xs font-bold mb-1">${series.genre.toUpperCase()} • ${series.year}</p>
+                            <h3 class="text-sm md:text-base lg:text-lg font-bold mb-2 md:mb-3 truncate">${series.title}</h3>
+                            
+                            <div class="hidden group-hover:block transition-all duration-300">
+                                <p class="text-gray-400 text-xs md:text-sm mb-3 md:mb-4 line-clamp-2">
+                                    ${series.description.substring(0, 100)}...
+                                </p>
+                                <button class="watch-btn w-full bg-gradient-to-r from-[#032f30] to-[#0c969c] hover:from-[#0c969c] hover:to-[#032f30] text-white font-bold py-1.5 md:py-2 lg:py-3 rounded-lg md:rounded-xl flex items-center justify-center gap-1 md:gap-2 text-xs md:text-sm">
+                                    <span>▶</span> Watch Trailer
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    seriesGrid.appendChild(seriesCard);
+                });
+                
+                // Add event listeners to series cards and watch buttons
+                document.querySelectorAll('.series-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        // Don't trigger if clicking on the watch button (handled separately)
+                        if (!e.target.closest('.watch-btn')) {
+                            const seriesId = parseInt(card.getAttribute('data-id'));
+                            openModernPopup(seriesId);
+                        }
+                    });
+                });
+                
+                // Add event listeners to watch buttons
+                document.querySelectorAll('.watch-btn').forEach((btn, index) => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation(); // Prevent card click event
+                        if (index < seriesData.length) {
+                            const seriesId = seriesData[index].id;
+                            openModernPopup(seriesId);
+                        }
+                    });
+                });
+            }
+
+            // Filter series by category
+            function filterSeries(category) {
+                const seriesCards = document.querySelectorAll('.series-card');
+                const noResultsMessage = document.getElementById('noResultsMessage');
+                let hasResults = false;
+                
+                seriesCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    
+                    if (category === 'all' || cardCategory === category) {
+                        card.classList.remove('hidden');
+                        card.style.display = 'block';
+                        hasResults = true;
+                    } else {
+                        card.classList.add('hidden');
+                        card.style.display = 'none';
+                    }
+                });
+                
+                if (category !== 'all' && !hasResults && noResultsMessage) {
+                    noResultsMessage.classList.add('active');
+                    const noResultsText = noResultsMessage.querySelector('.no-results-text');
+                    if (noResultsText) noResultsText.textContent = `No ${category} series found`;
+                } else if (noResultsMessage) {
+                    noResultsMessage.classList.remove('active');
+                }
+            }
+
+            // ============ وظائف البوب أب الحديث مع عناصر التحكم المحسنة ============
+            const modernPopup = document.getElementById('modernPopup');
+            const modernPopupContent = document.getElementById('modernPopupContent');
+            let currentVideo = null;
+            let currentSeriesData = null;
+            let currentMomentData = null;
+            let activeMomentCard = null;
+            let currentPlayerVideo = null;
+            let currentPlayerPlayBtn = null;
+            let currentPlayerPlayIcon = null;
+            let currentPlayerSeekFill = null;
+            let currentPlayerSeekContainer = null;
+            let currentPlayerVolSlider = null;
+            let currentPlayerVolIcon = null;
+            let currentPlayerCurTime = null;
+            let currentPlayerDurTime = null;
+            let currentPlayerContainer = null;
+            let controlsTimeout = null;
+
+            function openModernPopup(seriesId) {
+                const series = seriesData.find(s => s.id === seriesId);
+                if (!series || !modernPopup || !modernPopupContent) return;
+                
+                currentSeriesData = series;
+                currentMomentData = null;
+                
+                if (activeMomentCard) {
+                    activeMomentCard.classList.remove('active');
+                    activeMomentCard = null;
+                }
+                
+                const popupContent = createSeriesPopupContent(series);
+                modernPopupContent.innerHTML = popupContent;
+                
+                // تمرير إلى الأعلى عند فتح البوب أب
+                modernPopupContent.scrollTop = 0;
+                
+                // تهيئة عناصر التحكم بالفيديو إذا كان هناك فيديو
+                setTimeout(() => {
+                    initializeVideoControls();
+                }, 100);
+                
+                // إضافة تأثير blur للصفحة بأكملها
+                document.body.classList.add('popup-open');
+                
+                modernPopup.style.display = 'flex';
+                setTimeout(() => {
+                    modernPopup.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }, 10);
+            }
+
+            function initializeVideoControls() {
+                currentPlayerVideo = document.getElementById('popupVideo');
+                if (!currentPlayerVideo) return;
+                
+                currentPlayerPlayBtn = document.getElementById('popup-play-trigger');
+                currentPlayerPlayIcon = document.getElementById('popup-play-icon');
+                currentPlayerSeekFill = document.getElementById('popup-seek-fill');
+                currentPlayerSeekContainer = document.getElementById('popup-seek-container');
+                currentPlayerVolSlider = document.getElementById('popup-vol-slider');
+                currentPlayerVolIcon = document.getElementById('popup-vol-icon');
+                currentPlayerCurTime = document.getElementById('popup-cur-time');
+                currentPlayerDurTime = document.getElementById('popup-dur-time');
+                currentPlayerContainer = document.getElementById('popup-player-container');
+
+                // إعدادات الفيديو
+                currentPlayerVideo.volume = 0.5;
+                currentPlayerVideo.muted = false;
+                
+                // محاولة التشغيل التلقائي
+                const playPromise = currentPlayerVideo.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(e => {
+                        console.log("Auto-play prevented:", e);
+                        if (currentPlayerPlayIcon) currentPlayerPlayIcon.className = 'bx bx-play';
+                    });
+                }
+
+                // أحداث الفيديو
+                currentPlayerVideo.addEventListener('timeupdate', updateVideoProgress);
+                currentPlayerVideo.addEventListener('loadedmetadata', updateVideoDuration);
+                currentPlayerVideo.addEventListener('play', () => {
+                    if (currentPlayerPlayIcon) currentPlayerPlayIcon.className = 'bx bx-pause';
+                });
+                currentPlayerVideo.addEventListener('pause', () => {
+                    if (currentPlayerPlayIcon) currentPlayerPlayIcon.className = 'bx bx-play';
+                });
+
+                // أحداث الأزرار
+                if (currentPlayerPlayBtn) {
+                    currentPlayerPlayBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleVideoPlay();
+                    });
+                }
+
+                if (currentPlayerVideo) {
+                    currentPlayerVideo.addEventListener('click', toggleVideoPlay);
+                }
+
+                // أزرار التقديم والتأخير
+                document.getElementById('popup-rewind')?.addEventListener('click', () => skipVideo(-10));
+                document.getElementById('popup-forward')?.addEventListener('click', () => skipVideo(10));
+
+                // شريط التقدم
+                if (currentPlayerSeekContainer) {
+                    currentPlayerSeekContainer.addEventListener('click', (e) => {
+                        if (!currentPlayerVideo || !currentPlayerVideo.duration) return;
+                        const rect = currentPlayerSeekContainer.getBoundingClientRect();
+                        const pos = (e.clientX - rect.left) / rect.width;
+                        currentPlayerVideo.currentTime = pos * currentPlayerVideo.duration;
+                    });
+                }
+
+                // شريط الصوت
+                if (currentPlayerVolSlider) {
+                    currentPlayerVolSlider.addEventListener('input', (e) => {
+                        if (currentPlayerVideo) {
+                            const val = parseFloat(e.target.value);
+                            currentPlayerVideo.volume = val;
+                            if (currentPlayerVolIcon) {
+                                currentPlayerVolIcon.className = val == 0 ? 'bx bx-volume-mute' : 'bx bx-volume-full';
+                            }
+                        }
+                    });
+                }
+
+                // Picture-in-Picture
+                document.getElementById('popup-pip-btn')?.addEventListener('click', () => {
+                    if (currentPlayerVideo && document.pictureInPictureEnabled) {
+                        if (document.pictureInPictureElement) {
+                            document.exitPictureInPicture();
+                        } else {
+                            currentPlayerVideo.requestPictureInPicture();
+                        }
+                    }
+                });
+
+                // Fullscreen باستخدام JavaScript
+                document.getElementById('popup-fs-btn')?.addEventListener('click', toggleFullScreen);
+
+                // إضافة دعم اللمس للجوال
+                if (currentPlayerContainer) {
+                    currentPlayerContainer.addEventListener('touchstart', () => {
+                        currentPlayerContainer.classList.add('touch-active');
+                        if (controlsTimeout) clearTimeout(controlsTimeout);
+                        controlsTimeout = setTimeout(() => {
+                            currentPlayerContainer.classList.remove('touch-active');
+                        }, 3000);
+                    });
+                }
+            }
+
+            function toggleFullScreen() {
+                if (!currentPlayerContainer) return;
+                
+                if (!document.fullscreenElement) {
+                    if (currentPlayerContainer.requestFullscreen) {
+                        currentPlayerContainer.requestFullscreen();
+                    } else if (currentPlayerContainer.webkitRequestFullscreen) { /* Safari */
+                        currentPlayerContainer.webkitRequestFullscreen();
+                    } else if (currentPlayerContainer.msRequestFullscreen) { /* IE11 */
+                        currentPlayerContainer.msRequestFullscreen();
+                    }
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) { /* Safari */
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) { /* IE11 */
+                        document.msExitFullscreen();
+                    }
+                }
+            }
+
+            function toggleVideoPlay() {
+                if (!currentPlayerVideo) return;
+                if (currentPlayerVideo.paused) {
+                    currentPlayerVideo.play();
+                } else {
+                    currentPlayerVideo.pause();
+                }
+            }
+
+            function skipVideo(seconds) {
+                if (currentPlayerVideo) {
+                    currentPlayerVideo.currentTime += seconds;
+                }
+            }
+
+            function updateVideoProgress() {
+                if (!currentPlayerVideo || !currentPlayerSeekFill || !currentPlayerCurTime) return;
+                if (currentPlayerVideo.duration) {
+                    const percent = (currentPlayerVideo.currentTime / currentPlayerVideo.duration) * 100;
+                    currentPlayerSeekFill.style.width = percent + '%';
+                    currentPlayerCurTime.textContent = formatTime(currentPlayerVideo.currentTime);
+                }
+            }
+
+            function updateVideoDuration() {
+                if (currentPlayerDurTime && currentPlayerVideo) {
+                    currentPlayerDurTime.textContent = formatTime(currentPlayerVideo.duration);
+                }
+            }
+
+            function formatTime(seconds) {
+                if (isNaN(seconds)) return '00:00';
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+            }
+
+            function createSeriesPopupContent(seriesData) {
+                return `
+                    <div style="position: relative;">
+                        <button class="modern-close-btn" onclick="closeModernPopup()">✕</button>
+                    </div>
+                    
+                    <div class="modern-layout">
+                        <div class="modern-video-box" id="videoContainer">
+                            ${seriesData.videoUrl ? `
+                                <div class="player-container" id="popup-player-container">
+                                    <video id="popupVideo" playsinline webkit-playsinline x5-playsinline>
+                                        <source src="${seriesData.videoUrl}" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                    <div class="controls-wrapper">
+                                        <div class="main-progress" id="popup-seek-container">
+                                            <div class="progress-bar-fill" id="popup-seek-fill"></div>
+                                        </div>
+                                        <div class="controls-row">
+                                            <div class="control-group">
+                                                <div class="volume-box">
+                                                    <i class='bx bx-volume-full' id="popup-vol-icon"></i>
+                                                    <input type="range" id="popup-vol-slider" min="0" max="1" step="0.05" value="0.5">
+                                                </div>
+                                                <div class="time-display">
+                                                    <span id="popup-cur-time">00:00</span> / <span id="popup-dur-time">00:00</span>
+                                                </div>
+                                            </div>
+                                            <div class="center-group">
+                                                <i class='bx bx-rewind' id="popup-rewind"></i>
+                                                <div class="play-pause-btn" id="popup-play-trigger">
+                                                    <i class='bx bx-play' id="popup-play-icon"></i>
+                                                </div>
+                                                <i class='bx bx-fast-forward' id="popup-forward"></i>
+                                            </div>
+                                            <div class="control-group">
+                                                <i class='bx bx-window-alt' id="popup-pip-btn"></i>
+                                                <i class='bx bx-fullscreen' id="popup-fs-btn"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="video-placeholder">
+                                    <i class="fa-solid fa-play-circle"></i>
+                                    <p>Trailer not available</p>
+                                    <p class="text-sm mt-2">${seriesData.title}</p>
+                                </div>
+                            `}
+                        </div>
+
+                        <div class="modern-info-box">
+                            <div class="tag-row">
+                                ${seriesData.tags ? seriesData.tags.map(tag => `<span class="modern-tag">${tag}</span>`).join('') : ''}
+                            </div>
+
+                            <h1 class="modern-series-title">${seriesData.title}</h1>
+
+                            <div class="modern-rating-row">
+                                <div class="modern-imdb-box">
+                                    <i class="fab fa-imdb"></i> ${seriesData.rating}
+                                </div>
+                                <span class="modern-quality">${seriesData.quality || '4K HDR'}</span>
+                                <span style="color: var(--text-dim); font-size: 14px;">${seriesData.year} • ${seriesData.duration}</span>
+                            </div>
+
+                            <p class="modern-synopsis">
+                                ${seriesData.description}
+                            </p>
+
+                            <a href="${seriesData.watchLink}" target="_blank" class="modern-btn-play">
+                                <span>▶</span> WATCH FULL SERIES
+                            </a>
+                        </div>
+                    </div>
+
+                    ${createSpecialMomentsSection(seriesData)}
+                `;
+            }
+
+            function createSpecialMomentsSection(seriesData) {
+                const moments = seriesData.specialMoments || [];
+                const momentsCount = moments.length;
+                
+                if (momentsCount === 0) {
+                    return `
+                        <div class="special-moments-section">
+                            <div class="special-moments-header">
+                                <div class="special-moments-title">
+                                    <i class="fas fa-star"></i>
+                                    Special Moments
+                                    <span class="special-moments-count">0</span>
+                                </div>
+                            </div>
+                            
+                            <div class="empty-moments-section">
+                                <div class="empty-icon">
+                                    <i class="fas fa-photo-video"></i>
+                                </div>
+                                <h3 class="empty-title">No Special Moments Available</h3>
+                                <p class="empty-description">
+                                    This series doesn't have special moments added yet. Check back later for updates.
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                return `
+                    <div class="special-moments-section">
+                        <div class="special-moments-header">
+                            <div class="special-moments-title">
+                                <i class="fas fa-star"></i>
+                                Special Moments
+                                <span class="special-moments-count">${momentsCount}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="moments-grid" id="momentsGrid">
+                            ${renderSpecialMoments(moments, seriesData)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderSpecialMoments(moments, seriesData) {
+                let momentsHTML = '';
+                
+                moments.forEach(moment => {
+                    momentsHTML += `
+                        <div class="moment-card" data-moment-id="${moment.id}">
+                            <img src="${moment.image}" alt="${moment.title}" loading="lazy">
+                            
+                            <div class="hover-play-btn"></div>
+                            
+                            <div class="moment-overlay">
+                                <div class="moment-details">
+                                    <div class="moment-title">${moment.title}</div>
+                                    <div class="moment-meta">
+                                        <span class="moment-duration">${moment.duration}</span>
+                                        <span>${moment.type || 'Special Moment'}</span>
+                                    </div>
+                                    <div class="moment-description">
+                                        ${moment.description}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                setTimeout(() => {
+                    document.querySelectorAll('.moment-card').forEach(card => {
+                        card.addEventListener('click', function() {
+                            const momentId = this.getAttribute('data-moment-id');
+                            const moment = moments.find(m => m.id === momentId);
+                            if (moment) {
+                                playMomentVideo(moment, this);
+                            }
+                        });
+                    });
+                }, 100);
+                
+                return momentsHTML;
+            }
+
+            function playMomentVideo(momentData, momentCard) {
+                if (!modernPopupContent) return;
+                
+                currentMomentData = momentData;
+                
+                const videoContainer = document.getElementById('videoContainer');
+                if (!videoContainer) return;
+                
+                videoContainer.innerHTML = `
+                    <div class="player-container" id="popup-player-container">
+                        <video id="popupVideo" playsinline webkit-playsinline x5-playsinline>
+                            <source src="${momentData.videoUrl}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="controls-wrapper">
+                            <div class="main-progress" id="popup-seek-container">
+                                <div class="progress-bar-fill" id="popup-seek-fill"></div>
+                            </div>
+                            <div class="controls-row">
+                                <div class="control-group">
+                                    <div class="volume-box">
+                                        <i class='bx bx-volume-full' id="popup-vol-icon"></i>
+                                        <input type="range" id="popup-vol-slider" min="0" max="1" step="0.05" value="0.5">
+                                    </div>
+                                    <div class="time-display">
+                                        <span id="popup-cur-time">00:00</span> / <span id="popup-dur-time">00:00</span>
+                                    </div>
+                                </div>
+                                <div class="center-group">
+                                    <i class='bx bx-rewind' id="popup-rewind"></i>
+                                    <div class="play-pause-btn" id="popup-play-trigger">
+                                        <i class='bx bx-play' id="popup-play-icon"></i>
+                                    </div>
+                                    <i class='bx bx-fast-forward' id="popup-forward"></i>
+                                </div>
+                                <div class="control-group">
+                                    <i class='bx bx-window-alt' id="popup-pip-btn"></i>
+                                    <i class='bx bx-fullscreen' id="popup-fs-btn"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                if (activeMomentCard) activeMomentCard.classList.remove('active');
+                momentCard.classList.add('active');
+                activeMomentCard = momentCard;
+                
+                // تمرير إلى الأعلى لرؤية الفيديو
+                modernPopupContent.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                
+                setTimeout(() => {
+                    initializeVideoControls();
+                }, 100);
+            }
+
+            window.closeModernPopup = function() {
+                if (currentPlayerVideo) {
+                    currentPlayerVideo.pause();
+                    currentPlayerVideo.currentTime = 0;
+                    currentPlayerVideo = null;
+                }
+                
+                if (activeMomentCard) {
+                    activeMomentCard.classList.remove('active');
+                    activeMomentCard = null;
+                }
+                
+                if (controlsTimeout) {
+                    clearTimeout(controlsTimeout);
+                }
+                
+                if (modernPopup) {
+                    modernPopup.classList.remove('active');
+                    setTimeout(() => {
+                        if (modernPopup) modernPopup.style.display = 'none';
+                        
+                        // إزالة تأثير blur من الصفحة بأكملها
+                        document.body.classList.remove('popup-open');
+                        
+                        document.body.style.overflow = 'auto';
+                    }, 500);
+                }
+            };
+
+            if (modernPopup) {
+                modernPopup.addEventListener('click', (e) => {
+                    if (e.target === modernPopup) {
+                        closeModernPopup();
+                    }
+                });
+            }
+
+            // ============ ربط البحث مع الـ Navbar ============
+            if (desktopSearchInput) {
+                desktopSearchInput.addEventListener('input', function() {
+                    performSearch(this.value);
+                });
+            }
+
+            if (mobileSearchInput) {
+                mobileSearchInput.addEventListener('input', function() {
+                    performSearch(this.value);
+                });
+            }
+
+            // ============ التهيئة عند تحميل الصفحة ============
+            function initialize() {
+                try {
+                    // وظائف قسم المسلسلات
+                    initializeSeriesGrid();
+                    
+                    // Add event listeners to filter buttons
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            // Update active button
+                            document.querySelectorAll('.filter-btn').forEach(b => {
+                                b.classList.remove('bg-[#0c969c]');
+                            });
+                            btn.classList.add('bg-[#0c969c]');
+                            
+                            // Filter series
+                            const category = btn.getAttribute('data-category');
+                            filterSeries(category);
+                        });
+                    });
+                    
+                    // Set "All" as active by default
+                    const allFilterBtn = document.querySelector('.filter-btn[data-category="all"]');
+                    if (allFilterBtn) allFilterBtn.classList.add('bg-[#0c969c]');
+                    
+                    // Close with Escape key
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') {
+                            closeModernPopup();
+                        }
+                    });
+                    
+                } catch (error) {
+                    console.log('Error in initialization:', error);
+                }
+            }
+
+            // تشغيل التهيئة
+            initialize();
+
+        })();
+    </script>
+</body>
+</html>
